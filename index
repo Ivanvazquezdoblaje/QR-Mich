@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Pages</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .image-container {
+            max-width: 95vw;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .image-container img {
+            max-width: 100%;
+            max-height: 80vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+        
+        .page-counter {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #999;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="image-container">
+        <img id="mainImage" src="" alt="Image">
+        <div class="page-counter" id="pageCounter"></div>
+    </div>
+
+    <script>
+        const images = [
+            'https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/07c725ad-e905-45af-8ec3-9befa3ce1786',
+            'https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/9d04dc30-5ff2-4619-b891-6e820e1b7615',
+            'https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/21df76c9-e57a-4fc2-956f-66e16a152ee5',
+            'https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/22163e53-dd3d-4991-bf28-cb8941044af1',
+            'https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/5cf35303-9aca-426f-bb5e-aee1d732c753',
+            'https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/8e973ae4-e782-4607-a220-5caadc0fdfbb',
+            'https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/b5e78116-228b-4a83-898b-20b4c52b54fd',
+            'https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/9631ee84-4b18-4622-a69a-4ba599bab8eb',
+            'https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/dad3ed8f-7dd5-4731-a2c9-32b2dfc96921'
+        ];
+
+        // Obtener el número de página de la URL (ej: ?page=1)
+        const params = new URLSearchParams(window.location.search);
+        let pageNumber = parseInt(params.get('page')) || 1;
+        
+        // Validar que sea un número válido
+        if (pageNumber < 1 || pageNumber > 9) {
+            pageNumber = 1;
+        }
+        
+        const imageIndex = pageNumber - 1;
+        const imgElement = document.getElementById('mainImage');
+        const counterElement = document.getElementById('pageCounter');
+        
+        // Cargar imagen
+        imgElement.src = images[imageIndex];
+        
+        // Mostrar contador
+        counterElement.textContent = `Página ${pageNumber} de 9`;
+    </script>
+</body>
+</html>
